@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>mood-journal</title>
+    </head>
+       <body>
+    <h1>mood-journal</h1>
+    <p>welcome to your mood journal</p>
+    <form id="mood-form">
+        
+        <label for="mood-status">How are you feeling today?</label>
+        <textarea id="mood-status" name="mood-status" rows="5" cols="20"></textarea>
+        
+        <input type="submit" value="Submit">
+        
+    </form>
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('mood-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            const mood = document.getElementById('mood-status').value;
+            
+            fetch('/mood-journal', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({mood: mood})
+                    
+                })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.advice;
+            })
+        })
+
+    </script>  
+    </body>
+</html>
